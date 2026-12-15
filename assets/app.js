@@ -100,7 +100,7 @@
     const min = Math.min(...sc.map(s => s.beneficio_10_anni[0]), 0), max = Math.max(...sc.map(s => s.beneficio_10_anni[1]), 0);
     const x = v => (v - min) / (max - min) * 100;
     const col = { nessuno: '--salvia', medio: '--zolfo', alto: '--cardinale' };
-    return `<div class="blocco"><header><h2>Privato o azienda agricola</h2><span class="muto piccolo">Rivalutato ogni settimana dal fiscalista${f.regime_agriturismo ? ' · agriturismo in regime ' + esc(f.regime_agriturismo.split(' ')[0]) : ''}</span></header>
+    return `<div class="blocco"><header><h2>A chi intestarla: tu, tua madre o l'azienda</h2><span class="muto piccolo">Rivalutato ogni settimana dal fiscalista${f.regime_agriturismo ? ' · agriturismo in regime ' + esc(f.regime_agriturismo.split(' ')[0]) : ''}</span></header>
       <div class="pannello">
         <p style="max-width:70ch">${esc(f.conclusione || '')}</p>
         <div class="fisco" style="margin-top:18px">${sc.map(s => `
@@ -728,7 +728,7 @@
         <header><div class="avatar" style="background:var(${s.colore})">${esc(s.sigla)}</div><div><h3>${esc(s.nome)}</h3><span class="muto piccolo">${esc(s.ruolo)}</span></div></header>
         <ul>${(s.compiti || []).map(c => `<li>${esc(c)}</li>`).join('')}</ul>
         ${s.ultimo_report ? `<p class="piccolo"><b>Ultimo report:</b> ${esc(s.ultimo_report)}</p>` : ''}</article>`).join('')}</div>
-      ${cx.fisco_privato_vs_azienda ? `<div class="pannello blocco"><h3>Privato o azienda agricola</h3><p style="margin-top:8px">${esc(cx.fisco_privato_vs_azienda.conclusione || '')}</p></div>` : ''}
+      ${cx.fisco_privato_vs_azienda ? `<div class="pannello blocco"><h3>A chi intestarla</h3><p style="margin-top:8px">${esc(cx.fisco_privato_vs_azienda.conclusione || '')}</p></div>` : ''}
       ${cx.incentivi ? `<div class="pannello blocco" style="margin-top:16px"><h3>Incentivi</h3><p style="margin-top:8px">${esc(cx.incentivi.sintesi || '')}</p></div>` : ''}
       <div class="pannello blocco" style="margin-top:16px"><h3>Come si calcola</h3><p class="piccolo" style="margin-top:8px">Per ogni auto si confrontano due strade da maggio 2027: tenere la CX-5 pagando la maxirata, oppure uscirne (restituzione o vendita, la più economica) e comprare l'elettrica con anticipo e finanziamento. Ogni anno si sommano rate, energia, manutenzione, gomme, assicurazione e bollo; si sottrae quanto varrebbe l'auto se la vendessi. La differenza tra le due strade è il tuo guadagno o la tua perdita. Il punteggio su 100 unisce questo risultato ai voti tecnici dello staff, con i pesi che puoi cambiare nella sezione Conti. Le chimiche NMC perdono ${P.penalita_nmc} punto sul voto batteria.</p></div>`;
   }
