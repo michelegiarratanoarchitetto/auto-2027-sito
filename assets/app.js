@@ -98,19 +98,19 @@
     const f = ((D.contesto || {}).fisco_privato_vs_azienda) || {}, sc = scenariFisco();
     if (!sc.length) return '';
     const min = Math.min(...sc.map(s => s.beneficio_10_anni[0]), 0), max = Math.max(...sc.map(s => s.beneficio_10_anni[1]), 0);
-    const x = v => (v - min) / (max - min) * 100;
+    const x = v => max > min ? (v - min) / (max - min) * 100 : 0;
     const col = { nessuno: '--salvia', medio: '--zolfo', alto: '--cardinale' };
-    return `<div class="blocco"><header><h2>A chi intestarla: tu, tua madre o l'azienda</h2><span class="muto piccolo">Rivalutato ogni settimana dal fiscalista${f.regime_agriturismo ? ' · agriturismo in regime ' + esc(f.regime_agriturismo.split(' ')[0]) : ''}</span></header>
+    return `<div class="blocco"><header><h2>A chi intestarla: tu o tua madre</h2><span class="muto piccolo">Come persone fisiche</span></header>
       <div class="pannello">
         <p style="max-width:70ch">${esc(f.conclusione || '')}</p>
         <div class="fisco" style="margin-top:18px">${sc.map(s => `
           <div class="fisco-riga">
             <div><b>${esc(s.nome)}</b><div class="muto piccolo">rischio ${esc(s.rischio)}</div></div>
-            <div class="fisco-asse"><i class="zero" style="left:${x(0)}%"></i><span style="left:${x(s.beneficio_10_anni[0])}%;width:${Math.max(1.2, x(s.beneficio_10_anni[1]) - x(s.beneficio_10_anni[0]))}%;background:var(${col[s.rischio] || '--muto'})"></span></div>
+            ${max > min ? `<div class="fisco-asse"><i class="zero" style="left:${x(0)}%"></i><span style="left:${x(s.beneficio_10_anni[0])}%;width:${Math.max(1.2, x(s.beneficio_10_anni[1]) - x(s.beneficio_10_anni[0]))}%;background:var(${col[s.rischio] || '--muto'})"></span></div>` : '<div></div>'}
             <div class="fisco-val ${s.beneficio_10_anni[1] > 0 ? 'pos-num' : s.beneficio_10_anni[0] < 0 ? 'neg-num' : ''}">${s.beneficio_10_anni[0] === s.beneficio_10_anni[1] ? eur(s.beneficio_10_anni[0]) : eur(s.beneficio_10_anni[0], true) + ' / ' + eur(s.beneficio_10_anni[1], true)}</div>
             <details class="fisco-det"><summary>Come funziona</summary><p class="piccolo">${esc(s.come_funziona)}</p><p class="piccolo"><b>Requisiti:</b> ${esc(s.requisiti)}</p><p class="piccolo"><b>Giudizio:</b> ${esc(s.giudizio)}</p></details>
           </div>`).join('')}</div>
-        <p class="muto piccolo" style="margin-top:12px">Beneficio netto in 10 anni rispetto a comprare da privato, su un'auto da 33-45.000 €. Stime: da confermare col commercialista.</p>
+        <p class="muto piccolo" style="margin-top:12px">L'importo è il vantaggio fiscale in 10 anni. Comodato, polizza e finanziamento vanno confermati con agenzia di pratiche auto, assicurazione e finanziaria.</p>
       </div></div>`;
   }
   const riga = (id) => classifica.righe.find(r => r.a.id === id);
